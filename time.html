@@ -6,49 +6,43 @@
     <title>現在時刻 - JST/UTC +9</title>
     <style>
         body {
-            margin: 0;
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background-color: #0f172a;
-            color: #f8fafc;
-            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-family: sans-serif;
+            margin: 40px;
+            line-height: 1.6;
         }
-        .container {
-            text-align: center;
+        .header {
+            font-size: 14px;
+            color: #555;
         }
         .location {
-            font-size: 1.5rem;
-            color: #94a3b8;
-            margin-bottom: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 8px;
+            margin-bottom: 16px;
         }
         .time {
-            font-size: 5rem;
-            font-weight: bold;
-            font-variant-numeric: tabular-nums;
-            letter-spacing: 0.05em;
+            font-size: 48px;
+            font-family: monospace;
         }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <div class="location">東京 / Tokyo</div>
-        <div class="time" id="clock">00:00:00.00</div>
-    </div>
+    <div class="header">現在時刻 - JST/UTC +9</div>
+    <div class="location">東京 / Tokyo</div>
+    <div class="time" id="clock">00:00:00.00</div>
 
     <script>
         function updateClock() {
             const now = new Date();
+            const jst = new Date(now.getTime() + (9 * 60 + now.getTimezoneOffset()) * 60000);
             
-            const hours = String(now.getHours()).padStart(2, '0');
-            const minutes = String(now.getMinutes()).padStart(2, '0');
-            const seconds = String(now.getSeconds()).padStart(2, '0');
+            const h = String(jst.getHours()).padStart(2, '0');
+            const m = String(jst.getMinutes()).padStart(2, '0');
+            const s = String(jst.getSeconds()).padStart(2, '0');
+            const ms = String(jst.getMilliseconds()).padStart(3, '0').slice(0, 2);
             
-            const milliseconds = String(now.getMilliseconds()).padStart(3, '0').substring(0, 2);
-            
-            document.getElementById('clock').textContent = `${hours}:${minutes}:${seconds}.${milliseconds}`;
+            document.getElementById('clock').textContent = `${h}:${m}:${s}.${ms}`;
         }
 
         setInterval(updateClock, 10);
