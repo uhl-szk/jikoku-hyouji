@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>現在時刻 - JST/UTC +9</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #0f172a;
+            color: #f8fafc;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+        .container {
+            text-align: center;
+        }
+        .location {
+            font-size: 1.5rem;
+            color: #94a3b8;
+            margin-bottom: 15px;
+        }
+        .time {
+            font-size: 5rem;
+            font-weight: bold;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 0.05em;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="location">東京 / Tokyo</div>
+        <div class="time" id="clock">00:00:00.00</div>
+    </div>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+            
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            
+            const milliseconds = String(now.getMilliseconds()).padStart(3, '0').substring(0, 2);
+            
+            document.getElementById('clock').textContent = `${hours}:${minutes}:${seconds}.${milliseconds}`;
+        }
+
+        setInterval(updateClock, 10);
+        updateClock();
+    </script>
+
+</body>
+</html>
