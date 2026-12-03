@@ -7,8 +7,17 @@
     <style>
         body {
             font-family: sans-serif;
-            margin: 40px;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #ffffff;
+            color: #000000;
             line-height: 1.6;
+        }
+        .container {
+            text-align: center;
         }
         .header {
             font-size: 14px;
@@ -28,9 +37,11 @@
 </head>
 <body>
 
-    <div class="header">現在時刻 - JST/UTC +9</div>
-    <div class="location">東京 / Tokyo</div>
-    <div class="time" id="clock">00:00:00.00</div>
+    <div class="container">
+        <div class="header">現在時刻 - JST/UTC +9</div>
+        <div class="location">東京 / Tokyo</div>
+        <div class="time" id="clock">00:00:00.00</div>
+    </div>
 
     <script>
         function updateClock() {
